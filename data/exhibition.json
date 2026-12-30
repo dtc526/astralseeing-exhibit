@@ -15,7 +15,7 @@
   "artworks": [
     {
       "id": "photo-01",
-      "title": "Placeholder 01",
+      "title": "Photo 01",
       "year": null,
       "artist": "",
       "image": "assets/photographs/01.webp",
@@ -27,7 +27,7 @@
     },
     {
       "id": "photo-02",
-      "title": "Placeholder 02",
+      "title": "Photo 02",
       "year": null,
       "artist": "",
       "image": "assets/photographs/02.webp",
@@ -39,7 +39,7 @@
     },
     {
       "id": "photo-03",
-      "title": "Placeholder 03",
+      "title": "Photo 03",
       "year": null,
       "artist": "",
       "image": "assets/photographs/03.webp",
@@ -51,7 +51,7 @@
     },
     {
       "id": "photo-04",
-      "title": "Placeholder 04",
+      "title": "Photo 04",
       "year": null,
       "artist": "",
       "image": "assets/photographs/04.webp",
@@ -63,7 +63,7 @@
     },
     {
       "id": "photo-05",
-      "title": "Placeholder 05",
+      "title": "Photo 05",
       "year": null,
       "artist": "",
       "image": "assets/photographs/05.webp",
@@ -75,7 +75,7 @@
     },
     {
       "id": "photo-06",
-      "title": "Placeholder 06",
+      "title": "Photo 06",
       "year": null,
       "artist": "",
       "image": "assets/photographs/06.webp",
@@ -87,7 +87,7 @@
     },
     {
       "id": "photo-07",
-      "title": "Placeholder 07",
+      "title": "Photo 07",
       "year": null,
       "artist": "",
       "image": "assets/photographs/07.webp",
@@ -99,7 +99,7 @@
     },
     {
       "id": "photo-08",
-      "title": "Placeholder 08",
+      "title": "Photo 08",
       "year": null,
       "artist": "",
       "image": "assets/photographs/08.webp",
@@ -111,7 +111,7 @@
     },
     {
       "id": "photo-09",
-      "title": "Placeholder 09",
+      "title": "Photo 09",
       "year": null,
       "artist": "",
       "image": "assets/photographs/09.webp",
@@ -123,7 +123,7 @@
     },
     {
       "id": "photo-10",
-      "title": "Placeholder 10",
+      "title": "Photo 10",
       "year": null,
       "artist": "",
       "image": "assets/photographs/10.webp",
@@ -135,7 +135,7 @@
     },
     {
       "id": "photo-11",
-      "title": "Placeholder 11",
+      "title": "Photo 11",
       "year": null,
       "artist": "",
       "image": "assets/photographs/11.webp",
@@ -147,7 +147,7 @@
     },
     {
       "id": "photo-12",
-      "title": "Placeholder 12",
+      "title": "Photo 12",
       "year": null,
       "artist": "",
       "image": "assets/photographs/12.webp",
