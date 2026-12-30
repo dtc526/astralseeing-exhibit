@@ -1,4 +1,5 @@
 import * as THREE from '../vendor/three.module.js';
+import { wallCenters } from './layout.mjs';
 
 const colorTexture=(canvas)=>{
   const t=new THREE.CanvasTexture(canvas);
@@ -20,14 +21,13 @@ function plane(parent,w,h,mat,x,y,z,ry=0,rx=0){
   mesh.position.set(x,y,z);mesh.rotation.set(rx,ry,0);parent.add(mesh);return mesh;
 }
 function seeded(seed=17){return ()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};}
-function wallMaterial(slots){
+function wallMaterial(centers){
   const canvas=surfaceCanvas(1536,440,(ctx,w,h)=>{
     const bg=ctx.createLinearGradient(0,0,0,h);
     bg.addColorStop(0,'#292b2c');bg.addColorStop(.13,'#3b3d3d');bg.addColorStop(.55,'#333638');bg.addColorStop(1,'#1e2223');
     ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
-    for(let i=0;i<4;i++){
-      if(!slots.includes(i))continue;
-      const x=w*(.125+.25*i),y=h*.36;
+    for(const center of centers){
+      const x=w*center,y=h*.36;
       ctx.save();ctx.translate(x,y);ctx.scale(1,.92);
       const g=ctx.createRadialGradient(0,0,3,0,0,w*.168);
       g.addColorStop(0,'rgba(201,172,126,.47)');g.addColorStop(.36,'rgba(201,172,126,.31)');g.addColorStop(.7,'rgba(201,172,126,.08)');g.addColorStop(1,'rgba(201,172,126,0)');
@@ -93,18 +93,23 @@ export async function createGallery(scene,data,onProgress=()=>{}){
     back:{length:W,x:0,z:-D/2+.025,ry:0},
     right:{length:D,x:W/2-.025,z:0,ry:-Math.PI/2}
   };
+  // Center each work within an equal-width segment of its occupied wall.
+  // Use the same normalized centers for the frames and their spotlights.
+  for(const [key,wall] of Object.entries(walls)){
+    wall.centers=wallCenters(data.artworks,key);
+  }
   scene.background=new THREE.Color('#212424');
   // Architectural surfaces with baked warm wall washes; prints intentionally unlit.
   plane(scene,W,D,floorMaterial(),0,0,0,0,-Math.PI/2);
   plane(scene,W,D,material('#232526'),0,H,0,0,Math.PI/2);
   for (const [key,wall] of Object.entries(walls)){
-    plane(scene,wall.length,H,wallMaterial(data.artworks.filter(a=>a.wall===key).map(a=>a.position)),wall.x,H/2,wall.z,wall.ry);
+    plane(scene,wall.length,H,wallMaterial(wall.centers.values()),wall.x,H/2,wall.z,wall.ry);
     const base=new THREE.Group();base.position.set(wall.x,.065,wall.z);base.rotation.y=wall.ry;scene.add(base);
     box(base,wall.length,.13,.045,'#181a1b',0,0,.018);
     const track=new THREE.Group();track.position.set(wall.x,H-.11,wall.z);track.rotation.y=wall.ry;scene.add(track);
     box(track,wall.length-.75,.11,.12,'#111313',0,0,.68);
-    for(let i=0;i<4;i++){
-      const x=(i+.5)*wall.length/4-wall.length/2;
+    for(const center of wall.centers.values()){
+      const x=(center-.5)*wall.length;
       box(track,.28,.13,.25,'#101213',x,-.02,.68);
       box(track,.22,.018,.20,'#f0d7a3',x,-.095,.68);
       plane(track,.24,.24,new THREE.MeshBasicMaterial({color:'#f0d7a3',transparent:true,opacity:.08}),x,-.105,.68,0,-Math.PI/2);
@@ -138,11 +143,11 @@ export async function createGallery(scene,data,onProgress=()=>{}){
   await Promise.all(data.artworks.map(async(a,index)=>{
     const info=await loadTexture(a.image);
     const wall=walls[a.wall];
-    let w=Math.min(a.width,wall.length/4-.45);
+    let w=Math.min(a.width,wall.length/wall.centers.size-.45);
     let h=w/info.ratio;
     const maxH=Math.min(2.1,2*(Math.min(artCenter-.31,H-artCenter-.40)));
     if(h>maxH){h=maxH;w=h*info.ratio;}
-    const x=(a.position+.5)*wall.length/4-wall.length/2;
+    const x=(wall.centers.get(a.position)-.5)*wall.length;
     const group=new THREE.Group();group.position.set(wall.x+Math.cos(wall.ry)*x,artCenter,wall.z-Math.sin(wall.ry)*x);
     group.rotation.y=wall.ry;scene.add(group);
     // Tight matte border, shallow depth and a subtly offset shadow.
@@ -168,3 +173,4 @@ export function disposeScene(scene){
   });
   resources.forEach(r=>r.dispose());
 }
+

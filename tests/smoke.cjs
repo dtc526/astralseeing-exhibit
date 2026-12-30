@@ -22,14 +22,16 @@ const enter=async(page)=>{
  const page=await browser.newPage({viewport:{width:1440,height:900}});
  const errors=[];const failed=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)failed.push(r.url());});
  await start(page);await snap(page,'entrance');log('Subpath entry and configuration');
+ const manifest=await (await page.request.get(new URL('data/exhibition.json',base).href)).json();
+ assert.equal(manifest.artworks.length,12,'This full-room smoke test expects a 12-photo fixture.');
  const bytes=await page.evaluate(()=>performance.getEntriesByType('resource').reduce((n,e)=>n+e.encodedBodySize,0));console.log('Entrance resource bytes',bytes);
  await enter(page);await snap(page,'room');
  assert.equal(await page.locator('canvas').count(),1);log('WebGL room opens');
  // From the specified spawn point the first left-back artwork is centered near x=437, y=450.
  await page.mouse.click(435,450);await page.locator('dialog').waitFor({state:'visible'});
- assert.equal(await page.locator('#art-title').textContent(),'Placeholder 05');await page.locator('#art-image').evaluate(i=>i.decode());
- await snap(page,'inspection');await page.click('#next-art');assert.equal(await page.locator('#art-title').textContent(),'Placeholder 06');
- await page.click('#prev-art');assert.equal(await page.locator('#art-title').textContent(),'Placeholder 05');
+ assert.equal(await page.locator('#art-title').textContent(),manifest.artworks[4].title);await page.locator('#art-image').evaluate(i=>i.decode());
+ await snap(page,'inspection');await page.click('#next-art');assert.equal(await page.locator('#art-title').textContent(),manifest.artworks[5].title);
+ await page.click('#prev-art');assert.equal(await page.locator('#art-title').textContent(),manifest.artworks[4].title);
  await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').isVisible(),false);
  assert.equal(await page.evaluate(()=>document.activeElement.tagName),'CANVAS');log('3D raycast, dialog, previous/next, Escape and focus restore');
  const before=await page.screenshot();
@@ -85,9 +87,9 @@ const enter=async(page)=>{
  await fallback.addInitScript(()=>{const old=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){if(/^webgl|experimental-webgl/.test(type))return null;return old.call(this,type,...args);};});
  await start(fallback);await fallback.click('#enter');await fallback.locator('#flat').waitFor({state:'visible'});assert.equal(await fallback.locator('.art-card').count(),12);assert.match(await fallback.locator('#flat-status').textContent(),/unavailable/);log('WebGL unavailable automatically falls back to complete 2D gallery');
  const edited=await browser.newPage();
- await edited.route('**/data/exhibition.json',async route=>{const response=await route.fetch();const json=await response.json();json.artworks[0].title='Test title';json.artworks[0].artist='Test artist';json.artworks[0].image='assets/photographs/02.webp';json.artworks[2].image='assets/photographs/missing-test.webp';await route.fulfill({response,json});});
+ await edited.route('**/data/exhibition.json',async route=>{const response=await route.fetch();const json=await response.json();json.artworks[0].title='Test title';json.artworks[0].artist='Test artist';json.artworks[0].image=json.artworks[1].image;json.artworks[2].image='assets/photographs/missing-test.webp';await route.fulfill({response,json});});
  await start(edited);await edited.click('#enter-flat');await edited.locator('.art-card').first().click();
- assert.equal(await edited.locator('#art-title').textContent(),'Test title');assert.match(await edited.locator('#art-image').getAttribute('src'),/02.webp$/);
+ assert.equal(await edited.locator('#art-title').textContent(),'Test title');assert.equal(await edited.locator('#art-image').getAttribute('src'),new URL(manifest.artworks[1].image,base).href);
  assert.equal(await edited.locator('#art-credit').textContent(),'Test artist');
  await edited.keyboard.press('Escape');await edited.locator('.art-card').nth(2).click();await edited.locator('#art-error').waitFor({state:'visible'});log('JSON-only artwork edit and missing image fallback');
  const embed=await browser.newPage({viewport:{width:1100,height:800}});
@@ -97,3 +99,4 @@ const enter=async(page)=>{
  await browser.close();
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
+
