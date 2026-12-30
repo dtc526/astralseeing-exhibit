@@ -1,1 +1,83 @@
-hey
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151718">
+  <title>The Astral Room — Astral Seeing</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="entrance" class="entrance" aria-labelledby="exhibit-title">
+      <div class="entrance-visual" aria-hidden="true">
+        <img alt="">
+        <div class="visual-shade"></div>
+        <span class="visual-caption">Prototype artwork · 01</span>
+      </div>
+      <div class="entrance-content">
+        <a class="brand" href="https://www.astralseeing.space/" target="_blank" rel="noopener">ASTRAL <span>SEEING</span></a>
+        <div class="intro">
+          <p class="eyebrow" id="edition">EXHIBITION 001</p>
+          <h1 id="exhibit-title">The Astral<br>Room</h1>
+          <p id="exhibit-description" class="description">A space to see differently. Step into a quiet, immersive photography exhibition.</p>
+          <div class="actions">
+            <button id="enter" class="primary" disabled>Enter the exhibition <span aria-hidden="true">↗︎</span></button>
+            <button id="enter-flat" class="secondary" disabled>Browse photographs in 2D</button>
+          </div>
+          <p id="entry-status" class="status" role="status">Preparing exhibition…</p>
+        </div>
+        <div class="entry-footer">
+          <p>Walk with WASD or arrow keys. Drag to look, or turn with Q / E. Select any photograph to view it closely. On touchscreens, use the movement pad and swipe.</p>
+          <a href="https://www.astralseeing.space/" target="_blank" rel="noopener">Return to Astral Seeing ↗︎</a>
+        </div>
+      </div>
+    </section>
+    <section id="room" class="room" hidden aria-label="Virtual 3D exhibit">
+      <div id="viewport" class="viewport"></div>
+      <header class="room-header">
+        <div><span class="brand">ASTRAL <span>SEEING</span></span><p class="room-name" data-exhibition-title>The Astral Room</p></div>
+        <nav class="room-actions" aria-label="Exhibition navigation">
+          <button class="glass" id="show-flat">2D gallery</button>
+          <button class="glass" id="exit-room">Exit room</button>
+          <a class="glass exit-link" href="https://www.astralseeing.space/" target="_blank" rel="noopener" aria-label="Return to Astral Seeing, opens new tab">Return ↗︎</a>
+        </nav>
+      </header>
+      <div class="room-footer">
+        <p class="room-hint" id="room-hint">WASD / arrows to walk <span>·</span> Drag or Q / E to look <span>·</span> Select a photograph</p>
+        <p class="room-hint touch-hint">Use the pad to walk <span>·</span> Swipe to look <span>·</span> Tap a photograph</p>
+        <p id="room-status" role="status"></p>
+      </div>
+      <div class="move-pad" aria-label="Touch movement controls">
+        <button data-move="forward" aria-label="Move forward">↑</button>
+        <button data-move="left" aria-label="Move left">←</button>
+        <button data-move="back" aria-label="Move backward">↓</button>
+        <button data-move="right" aria-label="Move right">→</button>
+      </div>
+      <div class="look-pad" aria-label="View direction controls">
+        <button data-look="left" aria-label="Look left">←</button>
+        <button data-look="right" aria-label="Look right">→</button>
+      </div>
+      <div id="room-loading" class="room-loading" role="status" hidden><p id="loading-label">Opening the room…</p><button id="cancel-load" class="secondary">Back to entrance</button></div>
+    </section>
+    <section id="flat" class="flat" hidden aria-labelledby="flat-title">
+      <header class="flat-header">
+        <div><span class="brand">ASTRAL <span>SEEING</span></span><h1 id="flat-title" data-exhibition-title>The Astral Room</h1><p>Browse the exhibition</p></div>
+        <nav class="flat-actions" aria-label="Exhibition navigation"><button id="flat-room" class="secondary">Enter 3D room</button><button id="flat-exit" class="secondary">Entrance</button><a href="https://www.astralseeing.space/" target="_blank" rel="noopener">Return ↗︎</a></nav>
+      </header>
+      <p id="flat-status" class="status" role="status"></p>
+      <div id="flat-grid" class="flat-grid"></div>
+    </section>
+  </main>
+  <dialog id="inspection" aria-labelledby="art-title">
+    <div class="inspection-header"><span class="brand">ASTRAL <span>SEEING</span></span><nav aria-label="Photograph controls"><a href="https://www.astralseeing.space/" target="_blank" rel="noopener">Return ↗︎</a><button id="close-art" class="icon-button" aria-label="Close photograph">×</button></nav></div>
+    <div class="inspection-image"><img id="art-image" alt=""><p id="art-error" hidden>Image unavailable.</p></div>
+    <div class="inspection-footer">
+      <div class="art-info"><p id="art-count" class="eyebrow"></p><h2 id="art-title"></h2><p id="art-credit"></p><p id="art-description"></p></div>
+      <div class="art-nav"><button id="prev-art" class="secondary" aria-label="Previous photograph">← Previous</button><button id="next-art" class="secondary" aria-label="Next photograph">Next →</button></div>
+    </div>
+  </dialog>
+  <noscript><p class="noscript">Enable JavaScript to visit the exhibit. <a href="https://www.astralseeing.space/">Return to Astral Seeing.</a></p></noscript>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
