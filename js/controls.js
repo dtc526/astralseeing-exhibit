@@ -4,7 +4,7 @@ export function createControls({camera,canvas,room,blockers,onSelect,onHover,isA
   const keyMap={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyQ:'turnLeft',KeyE:'turnRight'};
   const keys=new Set(), touchMoves=new Map();
   let yaw=0,pitch=0,pointer=null;
-  const yawPitch=()=>{camera.rotation.order='YXZ';camera.rotation.set(pitch,yaw,0);};
+  const yawPitch=()=>{camera.rotation.order='XYZ';camera.rotation.set(pitch,yaw,0);};
   const look=(dx,dy)=>{yaw-=dx*.003;pitch=THREE.MathUtils.clamp(pitch-dy*.003,-1.18,1.18);yawPitch();};
   const clear=()=>{keys.clear();touchMoves.clear();pointer=null;canvas.classList.remove('dragging','selectable');onHover?.(null);};
   const bindings=[];
